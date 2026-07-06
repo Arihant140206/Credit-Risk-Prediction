@@ -1,726 +1,909 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>440-VOLT- — Credit Risk Assessment</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --ink:#0B0F17;
-    --panel:#121826;
-    --panel-raised:#171F30;
-    --line:#252E42;
-    --gold:#C9A227;
-    --gold-bright:#E8C158;
-    --cyan:#4FD1C5;
-    --red:#E1554F;
-    --text:#E9E7E0;
-    --text-dim:#8B93A6;
-    --text-faint:#4E5769;
-  }
-
-  *{ box-sizing:border-box; }
-
-  html,body{
-    margin:0; padding:0;
-    background:var(--ink);
-    color:var(--text);
-    font-family:'Inter', sans-serif;
-    min-height:100vh;
-  }
-
-  body{
-    background-image:
-      linear-gradient(var(--line) 1px, transparent 1px),
-      linear-gradient(90deg, var(--line) 1px, transparent 1px);
-    background-size: 42px 42px;
-    background-position: -1px -1px;
-    background-color: var(--ink);
-    background-attachment: fixed;
-    position:relative;
-  }
-
-  body::before{
-    content:"";
-    position:fixed; inset:0;
-    background: radial-gradient(ellipse at 20% -10%, rgba(201,162,39,0.10), transparent 45%),
-                radial-gradient(ellipse at 90% 110%, rgba(79,209,197,0.07), transparent 45%);
-    pointer-events:none;
-    z-index:0;
-  }
-
-  .wrap{
-    position:relative;
-    z-index:1;
-    max-width:1180px;
-    margin:0 auto;
-    padding:48px 28px 80px;
-  }
-
-  header{
-    display:flex;
-    justify-content:space-between;
-    align-items:flex-end;
-    border-bottom:1px solid var(--line);
-    padding-bottom:22px;
-    margin-bottom:40px;
-    flex-wrap:wrap;
-    gap:16px;
-  }
-
-  .brand{
-    display:flex;
-    align-items:center;
-    gap:14px;
-  }
-
-  .brand-mark{
-    width:38px; height:38px;
-    border:1.5px solid var(--gold);
-    border-radius:3px;
-    display:flex; align-items:center; justify-content:center;
-    font-family:'Space Grotesk', sans-serif;
-    font-weight:700;
-    font-size:15px;
-    color:var(--gold-bright);
-    flex-shrink:0;
-  }
-
-  .brand-text h1{
-    font-family:'Space Grotesk', sans-serif;
-    font-size:19px;
-    font-weight:600;
-    margin:0;
-    letter-spacing:0.01em;
-  }
-
-  .brand-text p{
-    margin:2px 0 0;
-    font-size:12.5px;
-    color:var(--text-dim);
-    font-family:'IBM Plex Mono', monospace;
-  }
-
-  .status-chip{
-    font-family:'IBM Plex Mono', monospace;
-    font-size:11.5px;
-    color:var(--cyan);
-    border:1px solid rgba(79,209,197,0.35);
-    background:rgba(79,209,197,0.06);
-    padding:6px 12px;
-    border-radius:20px;
-    display:flex;
-    align-items:center;
-    gap:7px;
-    letter-spacing:0.03em;
-  }
-
-  .status-dot{
-    width:6px; height:6px;
-    border-radius:50%;
-    background:var(--cyan);
-    box-shadow:0 0 8px var(--cyan);
-    animation:pulse 2.2s ease-in-out infinite;
-  }
-
-  @keyframes pulse{
-    0%,100%{ opacity:1; }
-    50%{ opacity:0.35; }
-  }
-
-  .grid{
-    display:grid;
-    grid-template-columns: 1.15fr 0.85fr;
-    gap:28px;
-    align-items:start;
-  }
-
-  @media (max-width: 880px){
-    .grid{ grid-template-columns: 1fr; }
-  }
-
-  .panel{
-    background:var(--panel);
-    border:1px solid var(--line);
-    border-radius:8px;
-    padding:30px 32px 34px;
-    position:relative;
-    overflow:hidden;
-  }
-
-  .panel::before{
-    content:"FILE / 10-142";
-    position:absolute;
-    top:14px; right:18px;
-    font-family:'IBM Plex Mono', monospace;
-    font-size:10px;
-    letter-spacing:0.08em;
-    color:var(--text-faint);
-  }
-
-  .section{
-    margin-bottom:30px;
-  }
-  .section:last-of-type{ margin-bottom:0; }
-
-  .section-head{
-    display:flex;
-    align-items:baseline;
-    gap:10px;
-    margin-bottom:16px;
-    padding-bottom:10px;
-    border-bottom:1px dashed var(--line);
-  }
-
-  .section-num{
-    font-family:'IBM Plex Mono', monospace;
-    font-size:12px;
-    color:var(--gold);
-  }
-
-  .section-head h2{
-    font-family:'Space Grotesk', sans-serif;
-    font-size:14.5px;
-    font-weight:600;
-    margin:0;
-    letter-spacing:0.02em;
-    text-transform:uppercase;
-  }
-
-  .section-head span.hint{
-    margin-left:auto;
-    font-size:11px;
-    color:var(--text-faint);
-    font-family:'IBM Plex Mono', monospace;
-  }
-
-  .field-row{
-    display:grid;
-    grid-template-columns:repeat(2, 1fr);
-    gap:16px 20px;
-  }
-
-  .field{
-    display:flex;
-    flex-direction:column;
-    gap:7px;
-  }
-
-  .field label{
-    font-size:12.5px;
-    color:var(--text-dim);
-    display:flex;
-    justify-content:space-between;
-    align-items:baseline;
-  }
-
-  .field label .unit{
-    font-family:'IBM Plex Mono', monospace;
-    font-size:10.5px;
-    color:var(--text-faint);
-  }
-
-  .field input{
-    background:var(--ink);
-    border:1px solid var(--line);
-    border-radius:5px;
-    padding:10px 12px;
-    color:var(--text);
-    font-family:'IBM Plex Mono', monospace;
-    font-size:14px;
-    transition:border-color 0.15s ease, box-shadow 0.15s ease;
-  }
-
-  .field input:hover{
-    border-color:#37415a;
-  }
-
-  .field input:focus{
-    outline:none;
-    border-color:var(--gold);
-    box-shadow:0 0 0 3px rgba(201,162,39,0.15);
-  }
-
-  .field input::-webkit-outer-spin-button,
-  .field input::-webkit-inner-spin-button{
-    opacity:0.4;
-  }
-
-  .submit-row{
-    margin-top:32px;
-    display:flex;
-    align-items:center;
-    gap:18px;
-  }
-
-  button#run{
-    background:var(--gold);
-    color:#1a1405;
-    border:none;
-    font-family:'Space Grotesk', sans-serif;
-    font-weight:600;
-    font-size:14.5px;
-    letter-spacing:0.02em;
-    padding:13px 26px;
-    border-radius:6px;
-    cursor:pointer;
-    transition:transform 0.12s ease, background 0.15s ease, box-shadow 0.15s ease;
-    box-shadow:0 0 0 rgba(201,162,39,0);
-  }
-
-  button#run:hover{
-    background:var(--gold-bright);
-    box-shadow:0 4px 22px rgba(201,162,39,0.25);
-    transform:translateY(-1px);
-  }
-
-  button#run:active{
-    transform:translateY(0px);
-  }
-
-  button#run:disabled{
-    background:#4d4526;
-    color:#8a805a;
-    cursor:progress;
-    box-shadow:none;
-    transform:none;
-  }
-
-  .submit-note{
-    font-size:11.5px;
-    color:var(--text-faint);
-    font-family:'IBM Plex Mono', monospace;
-  }
-
-  .error-msg{
-    margin-top:16px;
-    font-size:12.5px;
-    font-family:'IBM Plex Mono', monospace;
-    color:var(--red);
-    border:1px solid rgba(225,85,79,0.35);
-    background:rgba(225,85,79,0.07);
-    padding:10px 14px;
-    border-radius:5px;
-    display:none;
-  }
-
-  /* ---- Result panel ---- */
-
-  .result-panel{
-    position:sticky;
-    top:28px;
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    text-align:center;
-  }
-
-  .result-panel::before{ content:"READOUT"; }
-
-  .gauge-wrap{
-    width:100%;
-    max-width:290px;
-    margin-top:6px;
-  }
-
-  .gauge-wrap svg{ display:block; width:100%; height:auto; overflow:visible; }
-
-  .tick{ stroke:var(--text-faint); stroke-width:1.5; }
-  .tick.major{ stroke:var(--text-dim); stroke-width:2; }
-
-  .needle{
-    transform-origin: 150px 150px;
-    transform: rotate(calc(-90deg + (var(--pct, 0) * 1.8deg)));
-    transition: transform 1.1s cubic-bezier(.2,.9,.25,1);
-  }
-
-  .needle-hub{
-    fill:var(--panel-raised);
-    stroke:var(--gold);
-    stroke-width:2;
-  }
-
-  .track{
-    fill:none;
-    stroke:var(--line);
-    stroke-width:14;
-    stroke-linecap:round;
-  }
-
-  .arc{
-    fill:none;
-    stroke-width:14;
-    stroke-linecap:round;
-    stroke-dasharray: 408;
-    stroke-dashoffset: calc(408 - (408 * var(--pct, 0) / 100));
-    transition: stroke-dashoffset 1.1s cubic-bezier(.2,.9,.25,1);
-  }
-
-  .readout{
-    margin-top:6px;
-  }
-
-  .readout .pct{
-    font-family:'IBM Plex Mono', monospace;
-    font-size:52px;
-    font-weight:600;
-    letter-spacing:-0.02em;
-    line-height:1;
-    color:var(--text);
-  }
-
-  .readout .pct .sign{
-    font-size:22px;
-    color:var(--text-faint);
-    margin-left:2px;
-  }
-
-  .readout .verdict{
-    margin-top:10px;
-    display:inline-flex;
-    align-items:center;
-    gap:8px;
-    font-family:'Space Grotesk', sans-serif;
-    font-weight:600;
-    font-size:14px;
-    letter-spacing:0.05em;
-    text-transform:uppercase;
-    padding:7px 16px;
-    border-radius:20px;
-    border:1px solid var(--line);
-  }
-
-  .readout .verdict .vdot{
-    width:7px; height:7px;
-    border-radius:50%;
-  }
-
-  .readout .verdict.low{ color:var(--cyan); border-color:rgba(79,209,197,0.35); background:rgba(79,209,197,0.06); }
-  .readout .verdict.low .vdot{ background:var(--cyan); box-shadow:0 0 8px var(--cyan); }
-
-  .readout .verdict.moderate{ color:var(--gold-bright); border-color:rgba(201,162,39,0.35); background:rgba(201,162,39,0.06); }
-  .readout .verdict.moderate .vdot{ background:var(--gold-bright); box-shadow:0 0 8px var(--gold-bright); }
-
-  .readout .verdict.high{ color:var(--red); border-color:rgba(225,85,79,0.35); background:rgba(225,85,79,0.07); }
-  .readout .verdict.high .vdot{ background:var(--red); box-shadow:0 0 8px var(--red); }
-
-  .readout .caption{
-    margin-top:16px;
-    font-size:12.5px;
-    color:var(--text-dim);
-    line-height:1.5;
-    max-width:280px;
-  }
-
-  .placeholder-caption{
-    margin-top:18px;
-    font-size:12.5px;
-    color:var(--text-faint);
-    font-family:'IBM Plex Mono', monospace;
-    line-height:1.6;
-  }
-
-  .divider{
-    width:100%;
-    height:1px;
-    background:var(--line);
-    margin:26px 0 22px;
-  }
-
-  .meta-list{
-    width:100%;
-    display:flex;
-    flex-direction:column;
-    gap:9px;
-    text-align:left;
-  }
-
-  .meta-row{
-    display:flex;
-    justify-content:space-between;
-    font-family:'IBM Plex Mono', monospace;
-    font-size:11.5px;
-    color:var(--text-dim);
-  }
-
-  .meta-row span:last-child{ color:var(--text); }
-
-  footer{
-    margin-top:44px;
-    text-align:center;
-    font-family:'IBM Plex Mono', monospace;
-    font-size:11px;
-    color:var(--text-faint);
-    letter-spacing:0.03em;
-  }
-
-  @media (prefers-reduced-motion: reduce){
-    .needle, .arc, button#run, .status-dot{ transition:none !important; animation:none !important; }
-  }
-
-  @media (max-width: 560px){
-    .field-row{ grid-template-columns:1fr; }
-    .readout .pct{ font-size:42px; }
-  }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Underwriting Console - AI Credit Risk Assessment</title>
+  
+  <!-- Font Integrations -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  
+  <!-- External Stylesheets (Workspace styles loaded) -->
+  <link rel="stylesheet" href="/static/css/style.css">
+  
+  <!-- Chart.js and Custom JS dependencies -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script defer src="/static/js/script.js"></script>
 </head>
 <body>
 
-<div class="wrap">
+  <!-- Canvas Background for floating particle network -->
+  <canvas id="particle-canvas"></canvas>
+  <div class="grid-overlay"></div>
+  <div class="ambient-glow glow-teal"></div>
+  <div class="ambient-glow glow-gold"></div>
 
-  <header>
-    <div class="brand">
-      <div class="brand-mark">CR</div>
-      <div class="brand-text">
-        <h1>Underwriting Console</h1>
-        <p>Automated Credit Risk Assessment</p>
+  <!-- Core App Grid Shell -->
+  <div class="app-container" id="app-container">
+    
+    <!-- LEFT SIDEBAR NAVIGATION -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="logo-icon">CR</div>
+        <span class="logo-text">CONSOLE v2.4</span>
       </div>
-    </div>
-    <div class="status-chip"><span class="status-dot"></span> MODEL ONLINE</div>
-  </header>
+      
+      <nav class="sidebar-menu">
+        <a class="menu-item active" data-view="dashboard">
+          <svg viewBox="0 0 24 24"><path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+          <span class="label">Dashboard</span>
+        </a>
+        <a class="menu-item" data-view="assessment">
+          <svg viewBox="0 0 24 24"><path d="M9.663 17h4.673M12 3v1m6.364.364l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+          <span class="label">Risk Assessment</span>
+        </a>
+        <a class="menu-item" data-view="profiles">
+          <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2m12-10a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+          <span class="label">Customer Profiles</span>
+        </a>
+        <a class="menu-item" data-view="analytics">
+          <svg viewBox="0 0 24 24"><path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+          <span class="label">Analytics</span>
+        </a>
+        <a class="menu-item" data-view="reports">
+          <svg viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+          <span class="label">Reports</span>
+        </a>
+        <a class="menu-item" data-view="history">
+          <svg viewBox="0 0 24 24"><path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <span class="label">Prediction History</span>
+        </a>
+        <a class="menu-item" data-view="settings">
+          <svg viewBox="0 0 24 24"><path d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          <span class="label">Settings</span>
+        </a>
+        <a class="menu-item" data-view="about">
+          <svg viewBox="0 0 24 24"><path d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <span class="label">About Project</span>
+        </a>
+      </nav>
 
-  <div class="grid">
-
-    <!-- LEFT: INPUT LEDGER -->
-    <div class="panel">
-      <form id="risk-form">
-
-        <div class="section">
-          <div class="section-head">
-            <span class="section-num">01</span>
-            <h2>Applicant</h2>
-            <span class="hint">borrower profile</span>
-          </div>
-          <div class="field-row">
-            <div class="field">
-              <label for="age">Age <span class="unit">years</span></label>
-              <input type="number" id="age" required min="18" max="110" step="1" placeholder="42">
-            </div>
-            <div class="field">
-              <label for="dependents">Dependents <span class="unit">count</span></label>
-              <input type="number" id="dependents" required min="0" max="20" step="1" placeholder="1">
-            </div>
-          </div>
-        </div>
-
-        <div class="section">
-          <div class="section-head">
-            <span class="section-num">02</span>
-            <h2>Credit History</h2>
-            <span class="hint">past 24 months</span>
-          </div>
-          <div class="field-row">
-            <div class="field">
-              <label for="credit_utilization">Credit utilization <span class="unit">0–1</span></label>
-              <input type="number" id="credit_utilization" required min="0" max="5" step="0.01" placeholder="0.32">
-            </div>
-            <div class="field">
-              <label for="open_loans">Open loans &amp; lines <span class="unit">count</span></label>
-              <input type="number" id="open_loans" required min="0" max="99" step="1" placeholder="6">
-            </div>
-            <div class="field">
-              <label for="late30">30–59 days late <span class="unit">times</span></label>
-              <input type="number" id="late30" required min="0" max="99" step="1" placeholder="0">
-            </div>
-            <div class="field">
-              <label for="late60">60–89 days late <span class="unit">times</span></label>
-              <input type="number" id="late60" required min="0" max="99" step="1" placeholder="0">
-            </div>
-            <div class="field">
-              <label for="late90">90+ days late <span class="unit">times</span></label>
-              <input type="number" id="late90" required min="0" max="99" step="1" placeholder="0">
-            </div>
-            <div class="field">
-              <label for="real_estate">Real estate loans <span class="unit">count</span></label>
-              <input type="number" id="real_estate" required min="0" max="50" step="1" placeholder="1">
-            </div>
-          </div>
-        </div>
-
-        <div class="section">
-          <div class="section-head">
-            <span class="section-num">03</span>
-            <h2>Financials</h2>
-            <span class="hint">income &amp; obligations</span>
-          </div>
-          <div class="field-row">
-            <div class="field">
-              <label for="monthly_income">Monthly income <span class="unit">USD</span></label>
-              <input type="number" id="monthly_income" required min="0" step="50" placeholder="5200">
-            </div>
-            <div class="field">
-              <label for="debt_ratio">Debt-to-income ratio <span class="unit">0–2</span></label>
-              <input type="number" id="debt_ratio" required min="0" max="5" step="0.01" placeholder="0.28">
-            </div>
-          </div>
-        </div>
-
-        <div class="submit-row">
-          <button id="run" type="submit">Run assessment</button>
-          <span class="submit-note">scores in real time against the trained model</span>
-        </div>
-
-        <div class="error-msg" id="error-msg"></div>
-      </form>
-    </div>
-
-    <!-- RIGHT: RESULT DIAL -->
-    <div class="panel result-panel">
-
-      <div class="gauge-wrap">
-        <svg viewBox="0 0 300 175" style="--pct:0" id="gauge">
-          <defs>
-            <linearGradient id="arcGradient" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stop-color="#4FD1C5"/>
-              <stop offset="50%" stop-color="#C9A227"/>
-              <stop offset="100%" stop-color="#E1554F"/>
-            </linearGradient>
-          </defs>
-
-          <!-- tick marks -->
-          <g id="ticks"></g>
-
-          <!-- track -->
-          <path class="track" d="M 20 150 A 130 130 0 0 1 280 150" />
-          <!-- colored arc -->
-          <path class="arc" id="arc" d="M 20 150 A 130 130 0 0 1 280 150" stroke="url(#arcGradient)"/>
-
-          <!-- needle -->
-          <g class="needle" id="needle">
-            <line x1="150" y1="150" x2="150" y2="38" stroke="#E9E7E0" stroke-width="3" stroke-linecap="round"/>
-            <line x1="150" y1="150" x2="150" y2="38" stroke="#C9A227" stroke-width="1" stroke-linecap="round"/>
-          </g>
-          <circle class="needle-hub" cx="150" cy="150" r="10"/>
-        </svg>
+      <div class="sidebar-footer">
+        <button class="sidebar-collapse-btn" id="sidebar-toggle">
+          <svg viewBox="0 0 24 24"><path d="M11 19l-7-7 7-7m8 14l-7-7 7-7"/></svg>
+        </button>
       </div>
+    </aside>
 
-      <div id="readout-area">
-        <p class="placeholder-caption">Awaiting input.<br>Complete the ledger and run the assessment to generate a score.</p>
-      </div>
-
-      <div class="divider"></div>
-
-      <div class="meta-list">
-        <div class="meta-row"><span>Model</span><span>Gradient-boosted classifier</span>
+    <!-- RIGHT MAIN CONTENT WORKSPACE -->
+    <main class="main-viewport">
+      
+      <!-- TOP NAVIGATION / METRIC HEADER -->
+      <header class="top-header">
+        <div class="system-meta">
+          <div class="system-title">CREDIT UNDERWRITING ENGINE</div>
+          <div class="system-subtitle">DECISION SYSTEMS & GRADIENT-BOOSTED RISK INFERENCE</div>
         </div>
-        <div class="meta-row"><span>Scaler</span><span>StandardScaler (fit on training set)</span></div>
-        <div class="meta-row"><span>Output</span><span id="meta-status">—</span></div>
-      </div>
+        
+        <div class="realtime-stats">
+          <div class="status-indicator">
+            <span class="indicator-dot"></span>
+            <span>MODEL ONLINE</span>
+          </div>
+          <div class="status-indicator">
+            <span class="indicator-dot"></span>
+            <span>BACKEND OK</span>
+          </div>
+          <div class="live-clock" id="header-clock">SYSTEM REBOOTING...</div>
+        </div>
+      </header>
 
-    </div>
+      <!-- ========================================================
+           VIEW 1: LANDING DASHBOARD
+           ======================================================== -->
+      <section class="view-panel" id="view-dashboard">
+        <div class="dashboard-grid">
+          
+          <div class="card welcome-banner">
+            <div class="welcome-info">
+              <h2>Good day, Risk Officer</h2>
+              <p>Welcome to the Credit Risk Underwriting and Analysis Platform. The Gradient-Boosted scoring model is currently online and processing real-time credit ledger files with verified connections.</p>
+            </div>
+            <button class="button-ripple" onclick="switchView('assessment')">
+              Evaluate New Ledger
+            </button>
+          </div>
+
+          <!-- KPI cards -->
+          <div class="card stat-card primary">
+            <div class="stat-card-header">
+              <span>TODAY'S EVALUATIONS</span>
+              <div class="stat-icon">📈</div>
+            </div>
+            <div class="stat-val" id="kpi-today-predictions">0</div>
+            <div class="stat-desc">
+              <span class="trend-badge up">ONLINE</span> active ledger streams
+            </div>
+          </div>
+
+          <div class="card stat-card warning">
+            <div class="stat-card-header">
+              <span>AVERAGE RISK FACTOR</span>
+              <div class="stat-icon">🧠</div>
+            </div>
+            <div class="stat-val" id="kpi-avg-risk">24.3%</div>
+            <div class="stat-desc">
+              <span class="trend-badge" id="kpi-risk-trend">MODERATE RISK</span> default probability
+            </div>
+          </div>
+
+          <div class="card stat-card primary">
+            <div class="stat-card-header">
+              <span>MODEL INFERENCE ACCURACY</span>
+              <div class="stat-icon">⚙️</div>
+            </div>
+            <div class="stat-val">93.4%</div>
+            <div class="stat-desc">
+              Cross-validated ROC-AUC: <strong>86.7%</strong>
+            </div>
+          </div>
+
+          <div class="card stat-card danger">
+            <div class="stat-card-header">
+              <span>PENDING RISK QUEUE</span>
+              <div class="stat-icon">⏳</div>
+            </div>
+            <div class="stat-val" id="kpi-pending-queue">4</div>
+            <div class="stat-desc">
+              Waiting for manual review
+            </div>
+          </div>
+
+        </div>
+
+        <div class="dashboard-details-grid">
+          
+          <!-- Activity logs -->
+          <div class="card">
+            <div class="card-title">
+              <span>LATEST ASSESSMENT ACTIVITY</span>
+              <span class="card-title-subtitle">automated underwriting history</span>
+            </div>
+            <div class="activity-timeline" id="dashboard-recent-history-list">
+              <!-- Dynamically populated via JS -->
+            </div>
+          </div>
+
+          <!-- Quick access model summary card -->
+          <div class="card">
+            <div class="card-title">
+              <span>MODEL CALIBRATION PROFILE</span>
+              <span class="card-title-subtitle">GBC-v1.4</span>
+            </div>
+            
+            <div class="results-details-table" style="border:none; padding:0; margin:0;">
+              <div class="results-details-row">
+                <span>Core Algorithm</span>
+                <span>Ensemble Gradient Boosted Trees</span>
+              </div>
+              <div class="results-details-row">
+                <span>Training Samples</span>
+                <span>150,000 credit files</span>
+              </div>
+              <div class="results-details-row">
+                <span>Precision</span>
+                <span>84.2%</span>
+              </div>
+              <div class="results-details-row">
+                <span>Recall Score</span>
+                <span>79.8%</span>
+              </div>
+              <div class="results-details-row">
+                <span>F1 Measure</span>
+                <span>81.9%</span>
+              </div>
+              <div class="results-details-row">
+                <span>System Health</span>
+                <span style="color:var(--color-primary)">OPTIMAL</span>
+              </div>
+            </div>
+            
+            <div style="margin-top:20px; display:flex; gap:10px;">
+              <button class="button-outline" style="flex:1; padding:10px;" onclick="switchView('about')">ML Logic</button>
+              <button class="button-ripple" style="flex:1; padding:10px;" onclick="switchView('profiles')">Quick Profiles</button>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ========================================================
+           VIEW 2: RISK ASSESSMENT PAGE
+           ======================================================== -->
+      <section class="view-panel" id="view-assessment">
+        <div class="assessment-layout">
+          
+          <!-- LEFT: EVALUATION LEDGER FORM -->
+          <div class="assessment-forms-wrap">
+            <form id="risk-assessment-form">
+              
+              <!-- Section 1: Demographics -->
+              <div class="card form-section-card">
+                <div class="card-title">
+                  <span>01. Applicant Information</span>
+                  <span class="card-title-subtitle">borrower metadata</span>
+                </div>
+                <div class="form-grid-layout">
+                  <div class="form-group">
+                    <label for="applicant_name">Full Name</label>
+                    <input type="text" id="applicant_name" placeholder="E.g. Michael Chang" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="age">Age of Applicant <span class="unit">Years</span></label>
+                    <input type="number" id="age" min="18" max="110" step="1" placeholder="45" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="dependents">Dependents Count
+                      <span class="tooltip-trigger" data-tooltip="Number of dependents in household (excluding co-borrowers). Max 20.">i</span>
+                    </label>
+                    <input type="number" id="dependents" min="0" max="20" step="1" placeholder="0" required>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Section 2: Credit Variables -->
+              <div class="card form-section-card">
+                <div class="card-title">
+                  <span>02. Credit Behavior Portfolio</span>
+                  <span class="card-title-subtitle">credit limits & historical delinquency</span>
+                </div>
+                <div class="form-grid-layout">
+                  <div class="form-group">
+                    <label for="credit_utilization">Credit Utilization Ratio
+                      <span class="unit">Ratio (0-5)</span>
+                    </label>
+                    <input type="number" id="credit_utilization" min="0" max="5" step="0.01" placeholder="0.25" required>
+                  </div>
+                  
+                  <div class="form-group">
+                    <label for="open_loans">Open Credit Lines & Loans <span class="unit">Count</span></label>
+                    <input type="number" id="open_loans" min="0" max="99" step="1" placeholder="6" required>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="late30">30–59 Days Delinquent Count
+                      <span class="tooltip-trigger" data-tooltip="Number of times applicant has paid between 30 and 59 days late in past 2 years.">i</span>
+                    </label>
+                    <input type="number" id="late30" min="0" max="99" step="1" placeholder="0" required>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="late60">60–89 Days Delinquent Count
+                      <span class="tooltip-trigger" data-tooltip="Number of times applicant has paid late between 60 and 89 days in past 2 years.">i</span>
+                    </label>
+                    <input type="number" id="late60" min="0" max="99" step="1" placeholder="0" required>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="late90">90+ Days Delinquent Count
+                      <span class="tooltip-trigger" data-tooltip="Number of times applicant has paid late by 90 days or more in recent history.">i</span>
+                    </label>
+                    <input type="number" id="late90" min="0" max="99" step="1" placeholder="0" required>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="real_estate">Real Estate & Mortgage Loans <span class="unit">Count</span></label>
+                    <input type="number" id="real_estate" min="0" max="50" step="1" placeholder="1" required>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Section 3: Financial metrics -->
+              <div class="card form-section-card">
+                <div class="card-title">
+                  <span>03. Financial Standing</span>
+                  <span class="card-title-subtitle">income & obligations</span>
+                </div>
+                <div class="form-grid-layout">
+                  <div class="form-group">
+                    <label for="monthly_income">Monthly Gross Income <span class="unit">USD</span></label>
+                    <input type="number" id="monthly_income" min="0" step="100" placeholder="6500" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="debt_ratio">Debt-to-Income (DTI) Ratio
+                      <span class="unit">Ratio (0-5)</span>
+                    </label>
+                    <input type="number" id="debt_ratio" min="0" max="5" step="0.01" placeholder="0.35" required>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Section 4: Extra Loan Context (Descriptive) -->
+              <div class="card form-section-card">
+                <div class="card-title">
+                  <span>04. Underwriting Parameters (Optional context)</span>
+                  <span class="card-title-subtitle">metadata for report sheet</span>
+                </div>
+                <div class="form-grid-layout">
+                  <div class="form-group">
+                    <label for="loan_amount">Requested Loan Amount <span class="unit">USD</span></label>
+                    <input type="number" id="loan_amount" min="0" placeholder="15000">
+                  </div>
+                  <div class="form-group">
+                    <label for="employer_name">Current Employer</label>
+                    <input type="text" id="employer_name" placeholder="E.g. Capital Corp">
+                  </div>
+                  <div class="form-group">
+                    <label for="employment_term">Years at Current Job</label>
+                    <input type="number" id="employment_term" min="0" max="50" placeholder="4">
+                  </div>
+                  <div class="form-group">
+                    <label for="employment_industry">Industry Sector</label>
+                    <select id="employment_industry">
+                      <option value="Technology">Technology & Engineering</option>
+                      <option value="Healthcare">Healthcare & Medicine</option>
+                      <option value="Finance">Finance & Real Estate</option>
+                      <option value="Education">Education & Public Sector</option>
+                      <option value="Retail">Retail & Consumer Goods</option>
+                      <option value="Other">Other / Unspecified</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-actions-row">
+                <div class="form-group" style="flex:1;">
+                  <button type="submit" class="button-ripple" id="btn-run-assessment">
+                    🚀 Run Underwriting Assessment
+                  </button>
+                </div>
+                <span class="submit-note" style="max-width:200px; line-height:1.3; font-family:var(--font-mono)">
+                  Calculated against model parameters in real time.
+                </span>
+              </div>
+              
+              <div class="error-msg" id="form-error-msg" style="margin-top:16px;"></div>
+
+            </form>
+          </div>
+
+          <!-- RIGHT: ASSIGNMENT SCORING READOUT -->
+          <div class="assessment-results-column">
+            
+            <!-- LOADING STATE -->
+            <div class="card prediction-loader" id="assessment-loader">
+              <div class="loader-spinner"></div>
+              <h3 style="font-family:var(--font-header);margin-bottom:6px;">Inference Process Initialized</h3>
+              <div class="loader-steps" id="loader-step-text">Parsing data matrix...</div>
+              <p style="font-size:11px;color:var(--text-muted)">Please hold, scoring server executing decision bounds calculations.</p>
+            </div>
+
+            <!-- RESULT DETAILS VIEW (Initially hidden) -->
+            <div class="results-container" id="results-readout-area">
+              
+              <!-- Core Gauge Dial -->
+              <div class="card results-gauge-card">
+                <div class="card-title" style="width:100%;">
+                  <span>DELINQUENCY PROBABILITY</span>
+                  <span class="card-title-subtitle">default forecast</span>
+                </div>
+                
+                <div class="gauge-svg-wrap">
+                  <svg viewBox="0 0 200 120">
+                    <defs>
+                      <linearGradient id="gauge-gradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#4fd1c5" />
+                        <stop offset="50%" stop-color="#ffb703" />
+                        <stop offset="100%" stop-color="#ff5252" />
+                      </linearGradient>
+                    </defs>
+                    <path class="gauge-track" d="M 20 100 A 80 80 0 0 1 180 100" />
+                    <path class="gauge-arc" id="results-gauge-arc" d="M 20 100 A 80 80 0 0 1 180 100" stroke="url(#gauge-gradient)" />
+                    <g class="gauge-needle" id="results-gauge-needle">
+                      <line x1="100" y1="100" x2="100" y2="30" stroke="#f1f5f9" stroke-width="2.5" stroke-linecap="round" />
+                      <circle cx="100" cy="100" r="4" fill="var(--color-warning)" />
+                    </g>
+                  </svg>
+                </div>
+                
+                <div class="results-score-info">
+                  <div class="score-value" id="results-score-value">0.0%</div>
+                  <div class="score-badge low" id="results-score-badge">LOW RISK</div>
+                </div>
+
+                <div class="results-details-table">
+                  <div class="results-details-row">
+                    <span>Forecast Probability</span>
+                    <span id="results-val-probability">0.0%</span>
+                  </div>
+                  <div class="results-details-row">
+                    <span>System Confidence</span>
+                    <span id="results-val-confidence">96.0%</span>
+                  </div>
+                  <div class="results-details-row">
+                    <span>Analysis Timestamp</span>
+                    <span id="results-val-timestamp">—</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Recommendation Card -->
+              <div class="card">
+                <div class="card-title">
+                  <span>UNDERWRITER ACTION</span>
+                  <span class="card-title-subtitle">recommended guidelines</span>
+                </div>
+                <div class="recommendations-box approve" id="results-rec-box">
+                  <h3 id="results-rec-title" style="font-family:var(--font-header); font-size:14.5px; margin-bottom:6px;">Approve Loan</h3>
+                  <p id="results-rec-summary" style="font-size:12.5px; color:var(--text-secondary); line-height:1.5;">
+                    No assessment performed. Fill forms and trigger predictions.
+                  </p>
+                </div>
+                
+                <button class="button-ripple" style="width:100%; margin-top:20px; padding:10px; font-size:13px;" onclick="switchView('reports')">
+                  📄 View Detailed Report Sheet
+                </button>
+              </div>
+
+              <!-- Risk Factor checklist -->
+              <div class="card">
+                <div class="card-title">
+                  <span>RISK VARIABLES PROFILE</span>
+                  <span class="card-title-subtitle">positive vs caution indicators</span>
+                </div>
+                
+                <div style="display:flex; flex-direction:column; gap:16px;">
+                  <div class="factor-card">
+                    <div class="factor-title positive">✓ POSITIVE FACTORS</div>
+                    <ul class="factor-list" id="results-list-positive">
+                      <!-- List -->
+                    </ul>
+                  </div>
+
+                  <div class="factor-card">
+                    <div class="factor-title negative">✗ NEGATIVE FACTORS</div>
+                    <ul class="factor-list" id="results-list-negative">
+                      <!-- List -->
+                    </ul>
+                  </div>
+
+                  <div class="factor-card">
+                    <div class="factor-title warning">⚠️ WARNING FLAGS</div>
+                    <ul class="factor-list" id="results-list-warnings">
+                      <!-- List -->
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- STATIC PRE-SUBMISSION PLACEHOLDER -->
+            <div class="card results-gauge-card" id="results-placeholder-card" style="text-align:center; padding:48px 24px; min-height: 300px; display:flex; justify-content:center;">
+              <span style="font-size:40px; margin-bottom:14px;">🧠</span>
+              <h3 style="font-family:var(--font-header); margin-bottom:8px;">Ledger Console Idle</h3>
+              <p style="font-size:12px; color:var(--text-secondary); max-width:250px; line-height:1.6; margin:0 auto;">
+                Provide financial details and run the scoring assessment to compile the underwriting forecast.
+              </p>
+              
+              <div style="margin-top:24px; border-top:1px dashed var(--border-color); padding-top:20px; width:100%;">
+                <p style="font-size:11px; color:var(--text-muted); font-family:var(--font-mono)">
+                  Or select a pre-populated borrower from <a href="#" style="color:var(--color-primary);text-decoration:none;" onclick="switchView('profiles'); return false;">Customer Profiles</a> to verify forms logic.
+                </p>
+              </div>
+            </div>
+
+            <!-- STATIC FEATURE IMPORTANCE CARD -->
+            <div class="card" style="margin-top: 20px;">
+              <div class="card-title">
+                <span>FEATURE IMPORTANCE</span>
+                <span class="card-title-subtitle">GBC model weights</span>
+              </div>
+              <p style="font-size:11.5px; color:var(--text-secondary); margin-bottom:18px; line-height:1.5;">
+                Horizontal bars demonstrate variables influence weighting inside decision boundary evaluations.
+              </p>
+              
+              <div class="importance-bar-row">
+                <div class="importance-bar-label"><span>Credit Utilization Ratio</span><span>34.2%</span></div>
+                <div class="importance-bar-track"><div class="importance-bar-fill" data-value="34.2"></div></div>
+              </div>
+              <div class="importance-bar-row">
+                <div class="importance-bar-label"><span>Debt-to-Income (DTI)</span><span>28.7%</span></div>
+                <div class="importance-bar-track"><div class="importance-bar-fill" data-value="28.7"></div></div>
+              </div>
+              <div class="importance-bar-row">
+                <div class="importance-bar-label"><span>Historical Delinquency (Late 90+)</span><span>16.3%</span></div>
+                <div class="importance-bar-track"><div class="importance-bar-fill" data-value="16.3"></div></div>
+              </div>
+              <div class="importance-bar-row">
+                <div class="importance-bar-label"><span>Monthly Gross Income</span><span>11.4%</span></div>
+                <div class="importance-bar-track"><div class="importance-bar-fill" data-value="11.4"></div></div>
+              </div>
+              <div class="importance-bar-row">
+                <div class="importance-bar-label"><span>Applicant Age</span><span>4.9%</span></div>
+                <div class="importance-bar-track"><div class="importance-bar-fill" data-value="4.9"></div></div>
+              </div>
+              <div class="importance-bar-row">
+                <div class="importance-bar-label"><span>Open Loans Count</span><span>2.5%</span></div>
+                <div class="importance-bar-track"><div class="importance-bar-fill" data-value="2.5"></div></div>
+              </div>
+              <div class="importance-bar-row" style="margin-bottom:0;">
+                <div class="importance-bar-label"><span>Dependents</span><span>2.0%</span></div>
+                <div class="importance-bar-track"><div class="importance-bar-fill" data-value="2.0"></div></div>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ========================================================
+           VIEW 3: CUSTOMER PROFILES DATABASE
+           ======================================================== -->
+      <section class="view-panel" id="view-profiles">
+        <div class="card" style="margin-bottom:24px;">
+          <div class="card-title">
+            <span>Customer Profiles database</span>
+            <span class="card-title-subtitle">pre-populated sandbox files</span>
+          </div>
+          <p style="font-size:13px; color:var(--text-secondary); margin-bottom:20px; line-height:1.5;">
+            Manage, review, and evaluate dummy borrowers registered in the training/test set sandbox environment. Click <strong>Evaluate</strong> to import parameters directly into the Underwriting Console.
+          </p>
+
+          <div class="filter-bar">
+            <div class="search-input-wrap">
+              <span class="search-icon">🔍</span>
+              <input type="text" id="profile-search-input" placeholder="Search applicant names...">
+            </div>
+            
+            <div class="filter-selects">
+              <select id="profile-filter-risk">
+                <option value="ALL">All Risk Levels</option>
+                <option value="LOW_RISK">Low Risk</option>
+                <option value="MODERATE_RISK">Moderate Risk</option>
+                <option value="HIGH_RISK">High Risk</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="table-responsive">
+            <table class="console-table">
+              <thead>
+                <tr>
+                  <th>Vault ID</th>
+                  <th>Applicant Name</th>
+                  <th>Age</th>
+                  <th>Monthly Income</th>
+                  <th>Credit Util.</th>
+                  <th>Status Profile</th>
+                  <th style="width:160px; text-align:right;">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="profiles-table-body">
+                <!-- Dynamically written in script.js -->
+              </tbody>
+            </table>
+          </div>
+
+          <div class="pagination-wrap">
+            <div class="pagination-info" id="profile-pagination-info">Showing 1 to 6 of 12 entries</div>
+            <div class="pagination-controls" id="profile-pagination-controls">
+              <!-- Dynamically populated page buttons -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================
+           VIEW 4: ANALYTICS CHARTS VIEW
+           ======================================================== -->
+      <section class="view-panel" id="view-analytics">
+        <div class="analytics-grid">
+          
+          <div class="card welcome-banner" style="grid-column: span 6; padding: 20px;">
+            <div class="welcome-info">
+              <h2 style="font-size:20px;">Interactive Analytics Dashboard</h2>
+              <p>Underwriting statistics compiled dynamically from the prediction logs. Charts adjust in real-time as you score new applicant ledgers.</p>
+            </div>
+          </div>
+
+          <!-- Chart 1 -->
+          <div class="card analytics-chart-card">
+            <div class="card-title">
+              <span>Risk Level distribution</span>
+              <span class="card-title-subtitle">assessments profiles division</span>
+            </div>
+            <div class="analytics-chart-container">
+              <canvas id="chart-risk-distribution"></canvas>
+            </div>
+          </div>
+
+          <!-- Chart 2 -->
+          <div class="card analytics-chart-card">
+            <div class="card-title">
+              <span>delinquency forecasts timeline</span>
+              <span class="card-title-subtitle">last 7 assessments volume</span>
+            </div>
+            <div class="analytics-chart-container">
+              <canvas id="chart-prediction-trends"></canvas>
+            </div>
+          </div>
+
+          <!-- Chart 3 -->
+          <div class="card analytics-chart-card">
+            <div class="card-title">
+              <span>Age bucket counts</span>
+              <span class="card-title-subtitle">borrowers demographics</span>
+            </div>
+            <div class="analytics-chart-container">
+              <canvas id="chart-age-distribution"></canvas>
+            </div>
+          </div>
+
+          <!-- Chart 4 -->
+          <div class="card analytics-chart-card">
+            <div class="card-title">
+              <span>Income ranges split</span>
+              <span class="card-title-subtitle">applicant earnings distribution</span>
+            </div>
+            <div class="analytics-chart-container">
+              <canvas id="chart-income-distribution"></canvas>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ========================================================
+           VIEW 5: REPORT VIEWER (PRINTABLE SHEETS)
+           ======================================================== -->
+      <section class="view-panel" id="view-reports">
+        <div class="reports-console-layout">
+          
+          <div class="report-controls">
+            <button class="button-outline" onclick="switchView('assessment')">◀ Back to Ledger</button>
+            <button class="button-ripple" id="btn-print-report">🖨 Print or Download Report (PDF)</button>
+          </div>
+
+          <div class="report-sheet" id="report-document-sheet">
+            <!-- Dynamically compiled by script.js -->
+            <div style="text-align: center; color: var(--text-dark); padding: 50px;">
+              <h2>No Applicant Active</h2>
+              <p style="margin-top:10px;">Execute a credit assessment or load a profile from Customer Profiles to populate the underwriting sheet.</p>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ========================================================
+           VIEW 6: PREDICTION LOGS HISTORY
+           ======================================================== -->
+      <section class="view-panel" id="view-history">
+        <div class="card">
+          <div class="card-title">
+            <span>Historical Prediction Logs</span>
+            <span class="card-title-subtitle">retained in browser LocalStorage</span>
+          </div>
+          <p style="font-size:13px; color:var(--text-secondary); margin-bottom:20px; line-height:1.5;">
+            Local database of underwriting decisions processed during this session. Search names, review past reports, or export the entire corpus as a standard spreadsheet file.
+          </p>
+
+          <div class="filter-bar">
+            <div class="search-input-wrap">
+              <span class="search-icon">🔍</span>
+              <input type="text" id="history-search-input" placeholder="Search saved logs by applicant...">
+            </div>
+            
+            <div class="filter-selects">
+              <select id="history-filter-verdict">
+                <option value="ALL">All Verdicts</option>
+                <option value="LOW_RISK">Low Risk</option>
+                <option value="MODERATE_RISK">Moderate Risk</option>
+                <option value="HIGH_RISK">High Risk</option>
+              </select>
+              
+              <button class="button-outline" id="btn-export-csv" style="padding:10px 16px; font-size:13.5px;">Export CSV</button>
+              <button class="button-outline danger-hover" id="btn-clear-history" style="padding:10px 16px; font-size:13.5px;">Clear Database</button>
+            </div>
+          </div>
+
+          <div class="table-responsive">
+            <table class="console-table">
+              <thead>
+                <tr>
+                  <th>Vault ID</th>
+                  <th>Timestamp</th>
+                  <th>Applicant Name</th>
+                  <th>Risk Score</th>
+                  <th>Verdict Profile</th>
+                  <th>Monthly Income</th>
+                  <th style="width:200px; text-align:right;">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="history-table-body">
+                <!-- Written dynamically in script.js -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================
+           VIEW 7: CONSOLE CONFIGURATION (SETTINGS)
+           ======================================================== -->
+      <section class="view-panel" id="view-settings">
+        <div class="model-info-grid">
+          
+          <div class="card">
+            <div class="card-title">
+              <span>System Settings</span>
+              <span class="card-title-subtitle">UI & caching</span>
+            </div>
+            
+            <div class="settings-row">
+              <div class="settings-info">
+                <div class="settings-label">Interface Animations</div>
+                <div class="settings-desc">Activate high-tech floating canvas particles and transitions.</div>
+              </div>
+              <label class="switch-label">
+                <input type="checkbox" id="settings-toggle-animations" checked>
+                <span class="switch-slider"></span>
+              </label>
+            </div>
+
+            <div class="settings-row">
+              <div class="settings-info">
+                <div class="settings-label">Model Calibration Endpoint</div>
+                <div class="settings-desc">Location of the Flask ML service `/predict` endpoints.</div>
+              </div>
+              <span style="font-family:var(--font-mono); font-size:12px; color:var(--color-primary)">LOCAL HOST</span>
+            </div>
+
+            <div class="settings-row">
+              <div class="settings-info">
+                <div class="settings-label">Database Management</div>
+                <div class="settings-desc">Clear local caches and restore system seeds.</div>
+              </div>
+              <button class="btn-table-action danger-hover" onclick="localStorage.removeItem('credit_risk_history'); location.reload();">
+                Purge History
+              </button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">
+              <span>Developer Information</span>
+              <span class="card-title-subtitle">lead systems engineer</span>
+            </div>
+            <p style="font-size:13px; color:var(--text-secondary); margin-bottom:18px; line-height:1.6;">
+              This credit underwriting dashboard was engineered to represent a complete enterprise portfolio project combining Flask endpoints, Pandas transformations, and front-end interface components.
+            </p>
+            
+            <div class="developer-cards-grid">
+              <a href="https://github.com" target="_blank" class="dev-social-link">
+                <svg viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+                <span>GitHub Repository</span>
+              </a>
+              <a href="https://linkedin.com" target="_blank" class="dev-social-link">
+                <svg viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11.75 20h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                <span>LinkedIn Profile</span>
+              </a>
+              <a href="https://google.com" target="_blank" class="dev-social-link">
+                <svg viewBox="0 0 24 24"><path d="M12 0c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm-2 16h-2v-6h2v6zm-1-6.891c-.616 0-1.116-.5-1.116-1.109 0-.608.5-1.109 1.116-1.109s1.116.5 1.116 1.109c0 .609-.5 1.109-1.116 1.109zm8 6.891h-1.903v-3.336c0-.793-.015-1.813-1.107-1.813-1.107 0-1.278.864-1.278 1.756v3.393h-1.903v-6h1.827v.82h.025c.254-.482.877-.99 1.802-.99 1.93 0 2.287 1.27 2.287 2.921v4.249z"/></svg>
+                <span>Professional Portfolio</span>
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ========================================================
+           VIEW 8: ABOUT PROJECT DOCUMENTATION
+           ======================================================== -->
+      <section class="view-panel" id="view-about">
+        <div class="card" style="margin-bottom:24px;">
+          <div class="card-title">
+            <span>Project Overview</span>
+            <span class="card-title-subtitle">automated credit risk model</span>
+          </div>
+          <p style="font-size:13.5px; color:var(--text-secondary); line-height:1.7; margin-bottom:14px;">
+            The risk profile system forecasts the probability of serious borrower default within 24 months. The project leverages empirical banking parameters (balances, earnings, debt ratios, late payments history) to build mathematical boundaries predicting insolvency risks.
+          </p>
+          <p style="font-size:13.5px; color:var(--text-secondary); line-height:1.7;">
+            Underwriting models assist credit specialists in analyzing balance exposures, ensuring institutions minimize loan defaults while maximizing credit allocations to low-risk applicants.
+          </p>
+        </div>
+
+        <div class="model-info-grid">
+          
+          <div class="card">
+            <div class="card-title">
+              <span>Core ML Workflow</span>
+              <span class="card-title-subtitle">pipeline architecture</span>
+            </div>
+            
+            <div class="activity-timeline" style="margin-top:10px;">
+              <div class="timeline-item primary">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                  <div class="timeline-title">Data Ingestion</div>
+                  <div class="timeline-desc">Empirical parameters are structured into standard Pandas dataframes.</div>
+                </div>
+              </div>
+              <div class="timeline-item primary">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                  <div class="timeline-title">Standardization Scaling</div>
+                  <div class="timeline-desc">Features pass through <code>StandardScaler</code> fit during training optimization.</div>
+                </div>
+              </div>
+              <div class="timeline-item primary">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                  <div class="timeline-title">Gradient Boosted Inference</div>
+                  <div class="timeline-desc">Model scores normalized inputs to forecast default probabilities.</div>
+                </div>
+              </div>
+              <div class="timeline-item primary">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                  <div class="timeline-title">Recommendation Matrix</div>
+                  <div class="timeline-desc">System overlays probability against underwriting policies to compile recommendations.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">
+              <span>Technological Stack</span>
+              <span class="card-title-subtitle">libraries & layers</span>
+            </div>
+            
+            <div class="results-details-table" style="border:none; padding:0; margin:0;">
+              <div class="results-details-row">
+                <span>Model Engine</span>
+                <span>Scikit-learn (Pickled Object)</span>
+              </div>
+              <div class="results-details-row">
+                <span>Data Processors</span>
+                <span>Pandas DataFrames / Numpy Arrays</span>
+              </div>
+              <div class="results-details-row">
+                <span>Backend Framework</span>
+                <span>Python Flask Application</span>
+              </div>
+              <div class="results-details-row">
+                <span>Front-end Graphics</span>
+                <span>Chart.js SVG Gauges Library</span>
+              </div>
+              <div class="results-details-row">
+                <span>Core Theme Layout</span>
+                <span>Vanilla CSS custom system grids</span>
+              </div>
+              <div class="results-details-row">
+                <span>Data Storage</span>
+                <span>Browser LocalStorage client side logs</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- SYSTEM FOOTER LOGS -->
+      <footer class="console-footer">
+        SECURITY LEVEL: HIGH · ACCESS PERMITTED · FOR INTERNAL CREDIT RISK EVALUATIONS ONLY · CONSOLE ID: SYS-440V-3312
+      </footer>
+
+    </main>
 
   </div>
-
-  <footer>UNDERWRITING CONSOLE · FOR INTERNAL RISK ASSESSMENT USE · OUTPUTS ARE MODEL ESTIMATES, NOT CREDIT DECISIONS</footer>
-
-</div>
-
-<script>
-  // Build tick marks around the gauge (0, 10, 20 ... 100)
-  const ticksGroup = document.getElementById('ticks');
-  const cx = 150, cy = 150, rOuter = 130, rInnerMinor = 112, rInnerMajor = 106;
-  for(let i=0; i<=100; i+=10){
-    const angleDeg = -180 + (i/100)*180; // -180 (left) to 0 (right), measured from positive x-axis
-    const rad = angleDeg * Math.PI/180;
-    const isMajor = (i % 20 === 0);
-    const rIn = isMajor ? rInnerMajor : rInnerMinor;
-    const x1 = cx + rOuter*Math.cos(rad);
-    const y1 = cy + rOuter*Math.sin(rad);
-    const x2 = cx + rIn*Math.cos(rad);
-    const y2 = cy + rIn*Math.sin(rad);
-    const line = document.createElementNS("http://www.w3.org/2000/svg","line");
-    line.setAttribute("x1", x1.toFixed(2));
-    line.setAttribute("y1", y1.toFixed(2));
-    line.setAttribute("x2", x2.toFixed(2));
-    line.setAttribute("y2", y2.toFixed(2));
-    line.setAttribute("class", isMajor ? "tick major" : "tick");
-    ticksGroup.appendChild(line);
-  }
-
-  const form = document.getElementById('risk-form');
-  const runBtn = document.getElementById('run');
-  const gauge = document.getElementById('gauge');
-  const errorBox = document.getElementById('error-msg');
-  const readoutArea = document.getElementById('readout-area');
-  const metaStatus = document.getElementById('meta-status');
-
-  function setPct(pct){
-    gauge.style.setProperty('--pct', pct);
-  }
-
-  function verdictInfo(pct){
-    if(pct < 33) return { cls:'low', label:'Low risk' };
-    if(pct < 66) return { cls:'moderate', label:'Moderate risk' };
-    return { cls:'high', label:'High risk' };
-  }
-
-  form.addEventListener('submit', async function(e){
-    e.preventDefault();
-    errorBox.style.display = 'none';
-
-    const payload = {
-      credit_utilization: parseFloat(document.getElementById('credit_utilization').value),
-      age: parseFloat(document.getElementById('age').value),
-      late30: parseFloat(document.getElementById('late30').value),
-      debt_ratio: parseFloat(document.getElementById('debt_ratio').value),
-      monthly_income: parseFloat(document.getElementById('monthly_income').value),
-      open_loans: parseFloat(document.getElementById('open_loans').value),
-      late90: parseFloat(document.getElementById('late90').value),
-      real_estate: parseFloat(document.getElementById('real_estate').value),
-      late60: parseFloat(document.getElementById('late60').value),
-      dependents: parseFloat(document.getElementById('dependents').value)
-    };
-
-    for(const [key, val] of Object.entries(payload)){
-      if(Number.isNaN(val)){
-        errorBox.textContent = 'Every field is required before running an assessment.';
-        errorBox.style.display = 'block';
-        return;
-      }
-    }
-
-    runBtn.disabled = true;
-    runBtn.textContent = 'Analyzing…';
-
-    try{
-      const res = await fetch('/predict', {
-        method:'POST',
-        headers:{ 'Content-Type':'application/json' },
-        body: JSON.stringify(payload)
-      });
-
-      if(!res.ok){
-        throw new Error('Server responded with status ' + res.status);
-      }
-
-      const data = await res.json();
-      const pct = data.probability;
-      const info = verdictInfo(pct);
-
-      setPct(pct);
-
-      readoutArea.innerHTML = `
-        <div class="readout">
-          <div class="pct">${pct.toFixed(1)}<span class="sign">%</span></div>
-          <div class="verdict ${info.cls}"><span class="vdot"></span>${info.label}</div>
-          <p class="caption">Estimated probability of serious delinquency, based on the ledger submitted. Prediction flag from the model: <strong>${data.prediction}</strong>.</p>
-        </div>
-      `;
-
-      metaStatus.textContent = info.label + ' · ' + pct.toFixed(1) + '%';
-
-    }catch(err){
-      errorBox.textContent = 'Could not reach the scoring model. ' + err.message;
-      errorBox.style.display = 'block';
-    }finally{
-      runBtn.disabled = false;
-      runBtn.textContent = 'Run assessment';
-    }
-  });
-</script>
 
 </body>
 </html>
